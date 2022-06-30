@@ -1,0 +1,14 @@
+.post-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  width: 30vw;
+  min-width: 125px;
+  margin: auto;
+  margin-top: 25px;
+}
+
+.post-form * {
+  margin: 10px 0;
+}

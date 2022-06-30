@@ -17,7 +17,7 @@ function Navbar() {
       <div className={styles.nav_div}>
         <div className={styles.home_div}>
           <Link className={styles.text_h}to="/">Home</Link>
-          {/* <Link className={styles.text_h}to="/">test</Link> */}
+          <Link className={styles.text_h}to="/post">post</Link>
           <Link className={styles.text}to="/auth">Sign </Link>
           {user ? renderLogout() : null}
         </div>
