@@ -22,7 +22,7 @@
     "express-session": "^1.17.3",
     "lorem-ipsum": "^2.0.8",
     "morgan": "^1.10.0",
-    "multer": "^1.4.4",
+    "multer": "^2.5.0",
     "nodemon": "^2.0.16",
     "pg": "^8.7.3",
     "pg-hstore": "^2.3.4",
