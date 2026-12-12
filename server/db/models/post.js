@@ -15,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
   }
   post.init({
     title: DataTypes.STRING,
-    body: DataTypes.STRING,
+    body: DataTypes.TEXT,
     user_id: DataTypes.INTEGER,
   }, {
     sequelize,

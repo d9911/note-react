@@ -1,33 +1,22 @@
+import api from '../../api';
 import { CREATE_POST, DELETE_POST, GET_POSTS } from '../constants/constants';
 
 export const getPosts = (data) => ({ type: GET_POSTS, payload: data }); // вывести
 export const deletePost = (id) => ({ type: DELETE_POST, payload: id }); // удаление поста
 export const createPost = (data) => ({ type: CREATE_POST, payload: data }); // создание поста
 
-export const getPostsThunk = () => async (dispatch) => { // асинхронная фунция для пердачи данных в редускт
-  const response = await fetch('/post'); // получаем данные из базы данных
-  const result = await response.json();// преобразуем данные в json
-  dispatch(getPosts(result)); // передаем данные в редускт
+// получаем посты из базы данных (с поиском и номером страницы)
+export const getPostsThunk = ({ q = '', page = 1, signal } = {}) => async (dispatch) => {
+  const result = await api(`/posts?${new URLSearchParams({ q, page })}`, { signal });
+  dispatch(getPosts({ ...result, page }));
 };
 
-export const deletePostThunk = (id) => async (dispatch) => { // асинхронная фунция для пердачи данных в редускт
-  const response = await fetch(`/post/${id}`, { method: 'delete' }); // удаление поста на бекенде
-  if (response.status === 200) { // если ответ от сервера успешен
-    dispatch(deletePost(id)); // передаем данные в редускт и удаление поста на фронте
-  }
+export const deletePostThunk = (id) => async (dispatch) => {
+  await api(`/posts/${id}`, { method: 'DELETE' }); // удаление поста на бекенде
+  dispatch(deletePost(id)); // и на фронте
 };
 
 export const createPostThunk = (body) => async (dispatch) => {
-  const response = await fetch(// отправка данных на бекенд
-    '/post',
-    {
-      method: 'post',
-      headers: {
-        'Content-type': 'application/json',
-      },
-      body: JSON.stringify(body), // преобразуем данные в json
-    },
-  );
-  const result = await response.json();// получаемые данные в json
+  const result = await api('/posts', { method: 'POST', body }); // отправка данных на бекенд
   dispatch(createPost(result)); // передаем данные в редускт
 };

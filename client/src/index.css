@@ -1,13 +1,79 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --ink: #1d1140;
+  --muted: #62597d;
+  --violet: #5d0cff;
+  --violet-2: #9b00fa;
+  --board: #f1eefc;
+  --paper: #ffffff;
+  --lime: #d9fb5c;
+  --line: #ddd6f5;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: 'Unbounded Variable', system-ui, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--board);
+  background-image: radial-gradient(#cfc5f3 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: 'Onest Variable', system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.6rem); font-weight: 700; margin: 0 0 20px; }
+h2 { font-size: 1.35rem; margin: 0 0 6px; }
+h3 { font-size: 1rem; margin: 0 0 8px; }
+a { color: var(--violet); }
+
+button, .primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease;
+}
+button.primary, a.primary { background: var(--violet); border-color: var(--violet); color: #fff; }
+button:active, .primary:active, .secondary:active { transform: scale(0.97); }
+button:disabled { opacity: 0.55; cursor: default; }
+:focus-visible { outline: 3px solid var(--violet-2); outline-offset: 2px; }
+
+input, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus { border-color: var(--violet); }
+
+.error { color: #b80f3a; margin: 0; }
+.status { padding: 32px 16px; text-align: center; color: var(--muted); }
+
+/* sticker colours, picked by note id */
+.tone-0 { --tone: #fff1a8; }
+.tone-1 { --tone: #d9fb5c; }
+.tone-2 { --tone: #ffd3e4; }
+.tone-3 { --tone: #cdeeff; }
+.tone-4 { --tone: #e3d6ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

@@ -22,23 +22,23 @@ module.exports = {
      *   isBetaMember: false
      * }], {});
     */
-    const u1 = new Array(150).fill('').map(() => ({
-      title: lorem.generateWords(Math.floor(Math.random() + 1 * 3)),
-      body: lorem.generateSentences(Math.floor(Math.random() + 1 * 2)),
+    const u1 = new Array(15).fill('').map(() => ({
+      title: lorem.generateWords(2 + Math.floor(Math.random() * 3)),
+      body: lorem.generateSentences(1 + Math.floor(Math.random() * 3)),
       user_id: 1,
       updatedAt: new Date(),
       createdAt: new Date(),
     }));
-    const u2 = new Array(150).fill('').map(() => ({
-      title: lorem.generateWords(Math.floor(Math.random() + 1 * 3)),
-      body: lorem.generateSentences(Math.floor(Math.random() + 1 * 2)),
+    const u2 = new Array(15).fill('').map(() => ({
+      title: lorem.generateWords(2 + Math.floor(Math.random() * 3)),
+      body: lorem.generateSentences(1 + Math.floor(Math.random() * 3)),
       user_id: 2,
       updatedAt: new Date(),
       createdAt: new Date(),
     }));
-    const u3 = new Array(150).fill('').map(() => ({
-      title: lorem.generateWords(Math.floor(Math.random() + 1 * 3)),
-      body: lorem.generateSentences(Math.floor(Math.random() + 1 * 2)),
+    const u3 = new Array(15).fill('').map(() => ({
+      title: lorem.generateWords(2 + Math.floor(Math.random() * 3)),
+      body: lorem.generateSentences(1 + Math.floor(Math.random() * 3)),
       user_id: 3,
       updatedAt: new Date(),
       createdAt: new Date(),

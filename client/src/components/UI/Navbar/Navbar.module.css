@@ -1,45 +1,47 @@
 .nav_div {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  color:aliceblue;
-  font-size: 1.7ch;
-  background: linear-gradient(90deg,
-  rgba(93, 12, 255, 1) 0%,
-  rgba(155, 0, 250, 1) 100%);;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: linear-gradient(90deg, #5d0cff, #9b00fa);
+  color: #fff;
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--lime);
+  text-decoration: none;
+  margin-right: auto;
 }
 
 .home_div {
   display: flex;
-  justify-content: space-around;
+  align-items: center;
+  gap: 18px;
 }
 
-.search_div {
-  display: flex;
-  justify-content: space-around;
-  margin-right: 20px;
-}
 .text {
-  margin-left: 10px;
-  margin-top: 5px;
+  color: #fff;
+  font-weight: 500;
   text-decoration: none;
-  font-size: 18px;
-  color: white;
+  border-bottom: 2px solid transparent;
 }
 
-.text_h {
-  margin-left: 10px;
-  margin-top: 5px;
-  text-decoration: none;
-  font-size: 18px;
-  color: white;
+.active {
+  border-bottom-color: var(--lime);
 }
-.logout_btn {
-  margin: 5px;
-  border:none;
-  background: linear-gradient(90deg,
-  rgba(93, 12, 255, 1) 0%,
-  rgba(155, 0, 250, 1) 100%);;
-  border-radius: 5px;
-  height: 25px;
+
+.nav_div .logout_btn {
+  min-height: 36px;
+  padding: 4px 14px;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+
+.nav_div :focus-visible {
+  outline-color: var(--lime);
 }

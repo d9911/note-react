@@ -1,32 +1,25 @@
 import React, { useContext } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import Search from '../Search/Search';
-import { Link, useNavigate } from 'react-router-dom';
-import { UserContext} from '../../../Context/User';
+import { UserContext } from '../../../Context/User';
 import styles from './Navbar.module.css';
 
 function Navbar() {
   const { user, handleLogout } = useContext(UserContext);
-  const navigate = useNavigate();
-  const renderLogout = () => (
-    <button className={styles.logout_btn} type="button" onClick={handleLogout}>
-      Logout
-    </button>
-  );
+  const link = ({ isActive }) => (isActive ? `${styles.text} ${styles.active}` : styles.text);
   return (
-    <>
-      <div className={styles.nav_div}>
-        <div className={styles.home_div}>
-          <Link className={styles.text_h}to="/">Home</Link>
-          <Link className={styles.text_h}to="/post">post</Link>
-          <Link className={styles.text}to="/auth">Sign </Link>
-          {user ? renderLogout() : null}
-        </div>
-        <div className={styles.search_div}>
-          <h3>Genre</h3>
-          <Search />
-        </div>
-      </div>
-    </>
+    <header className={styles.nav_div}>
+      <Link className={styles.logo} to="/">Notes</Link>
+      <nav className={styles.home_div}>
+        <NavLink className={link} to="/post">All notes</NavLink>
+        {user ? (
+          <button className={styles.logout_btn} type="button" onClick={handleLogout}>
+            Log out {user.name}
+          </button>
+        ) : <NavLink className={link} to="/auth">Sign in</NavLink>}
+      </nav>
+      <Search />
+    </header>
   );
 }
 
