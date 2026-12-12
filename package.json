@@ -14,6 +14,20 @@
     "test": "npm test --prefix server",
     "lint": "npm run lint --prefix client",
     "build": "npm run build --prefix client",
-    "start": "npm start --prefix server"
+    "start": "npm start --prefix server",
+    "podman:up": "podman compose up --build -d",
+    "podman:seed": "podman compose exec app npm run db:seed",
+    "podman:logs": "podman compose logs -f app",
+    "podman:ps": "podman compose ps",
+    "podman:down": "podman compose down",
+    "podman:clean": "podman compose down -v --remove-orphans && podman image rm note-react-app && podman image prune -f --filter label=project=note-react",
+    "docker:up": "docker compose up --build -d",
+    "docker:seed": "docker compose exec app npm run db:seed",
+    "docker:logs": "docker compose logs -f app",
+    "docker:ps": "docker compose ps",
+    "docker:down": "docker compose down",
+    "docker:clean": "docker compose down -v --remove-orphans && docker image rm note-react-app && docker image prune -f --filter label=project=note-react",
+    "clean": "node scripts/clean.mjs",
+    "db:drop": "npm run db:drop --prefix server"
   }
 }

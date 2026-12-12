@@ -1,0 +1,39 @@
+# Local run: podman compose up --build   (or docker compose up --build)
+name: note-react
+
+services:
+  db:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: notes
+      POSTGRES_PASSWORD: notes
+      POSTGRES_DB: notes
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U notes -d notes']
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    image: note-react-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: notes
+      DB_PASS: notes
+      DB_NAME: notes
+      PORT: 3003
+      CRYPT_ROUNDS: 10
+      # for local use only: set your own secret on a real server
+      SECRET: ${SECRET:-local-only-secret}
+      # the local site is plain http
+      COOKIE_SECURE: 'false'
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3003'
+
+volumes:
+  db-data:
