@@ -13,11 +13,11 @@ function PostList() {
   const { items, total } = useSelector((state) => state.posts);
   const [params] = useSearchParams();
   const q = params.get('q') || '';
-  const [query, setQuery] = useState({ q, page: 1 });
+  const [query, setQuery] = useState({ q, offset: 0 });
   const [status, setStatus] = useState({ loading: true, error: '' });
 
-  // новый поиск начинается с первой страницы
-  if (query.q !== q) setQuery({ q, page: 1 });
+  // новый поиск начинается с начала
+  if (query.q !== q) setQuery({ q, offset: 0 });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -55,7 +55,7 @@ function PostList() {
         )}
         {!status.loading && items.length < total && (
           <div className="more">
-            <button type="button" onClick={() => setQuery({ q, page: query.page + 1 })}>Show more</button>
+            <button type="button" onClick={() => setQuery({ q, offset: items.length })}>Show more</button>
           </div>
         )}
       </section>

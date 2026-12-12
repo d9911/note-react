@@ -61,6 +61,11 @@ const signIn = (req, res, account) => req.session.regenerate((error) => {
   return res.json(publicUser(account));
 });
 
+// Emails saved before may contain capital letters
+const findByEmail = (email) => user.findOne({
+  where: sequelize.where(sequelize.fn('lower', sequelize.col('email')), email),
+});
+
 const authLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
@@ -78,16 +83,27 @@ app.post('/api/register', authLimit, async (req, res) => {
   const email = text(req.body?.email).toLowerCase();
   const password = req.body?.password;
   if (!name || !/^\S+@\S+\.\S+$/.test(email)) return fail(res, 400, 'Enter a name and a valid email');
+  if (name.length > 100 || email.length > 254) return fail(res, 400, 'Name or email is too long');
   if (typeof password !== 'string' || password.length < 8) return fail(res, 400, 'Password must be at least 8 characters');
-  if (await user.findOne({ where: { email } })) return fail(res, 409, 'This email is already registered');
-  const account = await user.create({ name, email, password: await Bcrypt.hash(password) });
+  // bcrypt reads only the first 72 bytes
+  if (Buffer.byteLength(password) > 72) return fail(res, 400, 'Password is too long');
+  const taken = () => fail(res, 409, 'This email is already registered');
+  if (await findByEmail(email)) return taken();
+  let account;
+  try {
+    account = await user.create({ name, email, password: await Bcrypt.hash(password) });
+  } catch (error) {
+    // the same email was registered a moment ago
+    if (error.name === 'SequelizeUniqueConstraintError') return taken();
+    throw error;
+  }
   return signIn(req, res, account);
 });
 
 app.post('/api/login', authLimit, async (req, res) => {
   const email = text(req.body?.email).toLowerCase();
   const password = req.body?.password;
-  const account = email && await user.findOne({ where: { email } });
+  const account = email && await findByEmail(email);
   if (!account || typeof password !== 'string' || !await Bcrypt.compare(password, account.password)) {
     return fail(res, 401, 'Wrong email or password');
   }
@@ -123,10 +139,10 @@ const readPost = (req, res, next) => {
   return next();
 };
 
-// GET /api/posts?q=word&page=2 — newest first
+// GET /api/posts?q=word&offset=12 — newest first
 app.get('/api/posts', async (req, res) => {
   const limit = 12;
-  const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), 100000);
+  const offset = Math.min(Math.max(parseInt(req.query.offset, 10) || 0, 0), 1000000);
   const q = text(req.query.q).slice(0, 100).replace(/[\\%_]/g, '\\$&');
   const where = q
     ? { [Op.or]: [{ title: { [Op.iLike]: `%${q}%` } }, { body: { [Op.iLike]: `%${q}%` } }] }
@@ -136,7 +152,7 @@ app.get('/api/posts', async (req, res) => {
     include: withAuthor,
     order: [['createdAt', 'DESC'], ['id', 'DESC']],
     limit,
-    offset: (page - 1) * limit,
+    offset,
   });
   res.json({ items: rows, total: count });
 });

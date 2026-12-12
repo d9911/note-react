@@ -47,6 +47,7 @@ function UserForm() {
           placeholder="Password" aria-label="Password"
           autoComplete={loginToggle ? 'current-password' : 'new-password'}
           minLength={loginToggle ? undefined : 8}
+          maxLength={loginToggle ? undefined : 72}
           required
         />
         {error && <p className="error" role="alert">{error}</p>}

@@ -7,7 +7,7 @@ const app = require('../app');
 const { user } = require('../db/models');
 
 const stamp = Date.now();
-const emails = [`a${stamp}@test.dev`, `b${stamp}@test.dev`];
+const emails = [`a${stamp}@test.dev`, `b${stamp}@test.dev`, `c${stamp}@test.dev`];
 const account = (email) => ({ name: 'Tester', email, password: 'password123' });
 
 after(async () => {
@@ -43,4 +43,13 @@ test('register, notes, search and access rules', async () => {
   await author.post('/api/logout').expect(204);
   const me = await author.get('/api/auth').expect(200);
   assert.strictEqual(me.body, null);
+});
+
+test('input limits and email case', async () => {
+  const register = (extra) => request(app).post('/api/register').send({ ...account(emails[2]), ...extra });
+  await register({ name: 'x'.repeat(101) }).expect(400);
+  await register({ password: 'a'.repeat(73) }).expect(400);
+  const both = await Promise.all([register(), register()]);
+  assert.deepStrictEqual(both.map((r) => r.status).sort(), [200, 409]);
+  await request(app).post('/api/login').send({ email: emails[2].toUpperCase(), password: 'password123' }).expect(200);
 });

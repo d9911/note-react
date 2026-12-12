@@ -5,10 +5,10 @@ export const getPosts = (data) => ({ type: GET_POSTS, payload: data }); // вы�
 export const deletePost = (id) => ({ type: DELETE_POST, payload: id }); // удаление поста
 export const createPost = (data) => ({ type: CREATE_POST, payload: data }); // создание поста
 
-// получаем посты из базы данных (с поиском и номером страницы)
-export const getPostsThunk = ({ q = '', page = 1, signal } = {}) => async (dispatch) => {
-  const result = await api(`/posts?${new URLSearchParams({ q, page })}`, { signal });
-  dispatch(getPosts({ ...result, page }));
+// получаем посты из базы данных (с поиском, начиная с offset)
+export const getPostsThunk = ({ q = '', offset = 0, signal } = {}) => async (dispatch) => {
+  const result = await api(`/posts?${new URLSearchParams({ q, offset })}`, { signal });
+  dispatch(getPosts({ ...result, offset }));
 };
 
 export const deletePostThunk = (id) => async (dispatch) => {

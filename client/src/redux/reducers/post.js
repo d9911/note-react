@@ -7,8 +7,8 @@ const postReducer = (state = initialState, action) => {
 
   switch (type) {
     case GET_POSTS: {
-      // первая страница заменяет список, следующие добавляются в конец
-      const old = payload.page > 1 ? state.items : [];
+      // начало списка заменяет его, продолжение добавляется в конец
+      const old = payload.offset > 0 ? state.items : [];
       const ids = new Set(old.map((post) => post.id));
       return { items: [...old, ...payload.items.filter((post) => !ids.has(post.id))], total: payload.total };
     }
